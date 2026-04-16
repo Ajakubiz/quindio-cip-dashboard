@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CIP GOLD PLANT — INDUSTRIAL DARK THEME
+   Deep steel-black surfaces, gold accent, amber/red alerts
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Surfaces — deep charcoal / steel */
+    --background: 220 15% 8%;
+    --foreground: 45 20% 88%;
+
+    --card: 220 14% 11%;
+    --card-foreground: 45 15% 85%;
+
+    --popover: 220 14% 10%;
+    --popover-foreground: 45 15% 85%;
+
+    /* Gold primary accent */
+    --primary: 42 88% 48%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 12% 18%;
+    --secondary-foreground: 45 15% 75%;
+
+    --muted: 220 12% 16%;
+    --muted-foreground: 220 8% 50%;
+
+    --accent: 220 12% 18%;
+    --accent-foreground: 45 15% 80%;
+
+    /* Alert states */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 45 20% 95%;
+
+    --border: 220 10% 20%;
+    --input: 220 12% 16%;
+    --ring: 42 88% 48%;
+
+    --radius: 0.5rem;
+
+    /* Chart colors */
+    --chart-1: 42 88% 55%;
+    --chart-2: 195 70% 48%;
+    --chart-3: 25 80% 55%;
+    --chart-4: 142 60% 45%;
+    --chart-5: 280 55% 60%;
+  }
+
+  /* Dark is the only mode for an industrial control dashboard */
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 45 20% 88%;
+    --card: 220 14% 11%;
+    --card-foreground: 45 15% 85%;
+    --popover: 220 14% 10%;
+    --popover-foreground: 45 15% 85%;
+    --primary: 42 88% 48%;
+    --primary-foreground: 220 15% 8%;
+    --secondary: 220 12% 18%;
+    --secondary-foreground: 45 15% 75%;
+    --muted: 220 12% 16%;
+    --muted-foreground: 220 8% 50%;
+    --accent: 220 12% 18%;
+    --accent-foreground: 45 15% 80%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 45 20% 95%;
+    --border: 220 10% 20%;
+    --input: 220 12% 16%;
+    --ring: 42 88% 48%;
+    --chart-1: 42 88% 55%;
+    --chart-2: 195 70% 48%;
+    --chart-3: 25 80% 55%;
+    --chart-4: 142 60% 45%;
+    --chart-5: 280 55% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'General Sans', 'Inter', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* Gold pulse for critical alerts */
+@keyframes gold-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(42 88% 48% / 0.4); }
+  50% { box-shadow: 0 0 0 6px hsl(42 88% 48% / 0); }
+}
+.alert-pulse { animation: gold-pulse 1.8s ease-in-out infinite; }
+
+/* Red flash for critical */
+@keyframes red-flash {
+  0%, 100% { border-color: hsl(0 72% 51% / 0.6); }
+  50% { border-color: hsl(0 72% 51% / 1); }
+}
+.alert-critical { animation: red-flash 1.4s ease-in-out infinite; }
+
+/* Tank gauge bar */
+.gauge-bar {
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Number transition */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
